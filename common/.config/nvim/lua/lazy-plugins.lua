@@ -23,4 +23,9 @@ require('lazy').setup({
       lazy = '💤 ',
     },
   },
+  performance = {
+    rtp = {
+      paths = { vim.fn.stdpath 'data' .. '/site' },
+    },
+  },
 })

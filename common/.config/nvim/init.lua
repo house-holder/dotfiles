@@ -25,15 +25,11 @@ local ts_blocklist = {
   ['gitcommit'] = true,
   ['oil_preview'] = true,
   ['neo-tree-popup'] = true,
-<<<<<<< Updated upstream
   ['blink-cmp-menu'] = true,
   ['TelescopePrompt'] = true,
   ['TelescopeResults'] = true,
   ['blink-cmp-signature'] = true,
   ['blink-cmp-documentation'] = true,
-=======
-  ['text'] = true,
->>>>>>> Stashed changes
 }
 
 vim.api.nvim_create_autocmd('FileType', {
@@ -58,12 +54,11 @@ vim.api.nvim_create_autocmd('FileType', {
 
 vim.g.init_load_complete = true
 
-<<<<<<< Updated upstream
 vim.filetype.add {
   extension = { ghostty = 'ghostty' },
   pattern = { ['.*/ghostty/config'] = 'ghostty' },
 }
-=======
+
 if vim.env.SSH_TTY then
   local osc52 = require 'vim.ui.clipboard.osc52'
   local function paste()
@@ -75,4 +70,3 @@ if vim.env.SSH_TTY then
     paste = { ['+'] = paste, ['*'] = paste },
   }
 end
->>>>>>> Stashed changes
