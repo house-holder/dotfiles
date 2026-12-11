@@ -1,17 +1,32 @@
-format = """$username$hostname:$directory${git_branch}${git_status}$character"""
+format = """$username@$hostname:$directory${git_branch}${git_status}$character"""
+
 add_newline = false
+palette = "tokyo-night"
+
+[palettes.tokyo-night]
+user = "#7aa2f7"
+host = "#6a6fb1"
+dir = "#a4aed6"
+# dir = "#7dcfff"
+branch = "#a3be8c"
+ssh = "#e0af68"
 
 [username]
 show_always = true
-# format = "[$user](bold blue)"
-format = "[$user](bold fg:#7aa2f7)"
+format = "[$user](bold user)"
 
 [hostname]
 ssh_only = false
-format = "[@$hostname](fg:#6a6fb1)"
+format = "[$hostname](host underline)"
+
+[env_var.SSH_CONNECTION]
+format = "[{](ssh)"
+
+[env_var.SSH_CLIENT]
+format = "[}](ssh)"
 
 [directory]
-format = "[$path](fg:#a4aed6)"
+format = "[$path](dir)"
 truncation_length = 3
 truncation_symbol = "…/"
 truncate_to_repo = true
@@ -37,6 +52,7 @@ diverged = "[⇕](fg:#88c0d0)"
 [character]
 success_symbol = "\n[\\$](bold fg:#a3be8c)"
 error_symbol = "\n[\\$](fg:#bf616a)"
+
 
 ########################################
 # BARE BASH SHELL WITH NORD COLORS
