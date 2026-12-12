@@ -58,7 +58,9 @@ hl.config({
 	dwindle = { preserve_split = true },
 	scrolling = { fullscreen_on_one_column = true },
 	layers = { allow_new_top_layers_over_existing_fullscreen = true },
-	misc = { force_default_wallpaper = 0, disable_hyprland_logo = true },
+	-- allow_session_lock_restore: lets a fresh hyprlock take over the lock after
+	-- resume (see ~/.local/bin/hyprlock-respawn). The session stays locked meanwhile.
+	misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, allow_session_lock_restore = true },
 })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
