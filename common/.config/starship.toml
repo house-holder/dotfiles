@@ -45,8 +45,8 @@ deleted = "[✘${count}](fg:#bf616a)"
 renamed = "[»${count}](fg:#ebcb8b)"
 stashed = "[$${count}](fg:#88c0d0)"
 conflicted = "[=${count}](fg:#bf616a)"
-ahead = "[${count}](fg:#88c0d0)"
-behind = "[${count}](fg:#88c0d0)"
+ahead = "[${count}](fg:#88c0d0)"
+behind = "[${count}](fg:#88c0d0)"
 diverged = "[⇕](fg:#88c0d0)"
 
 [character]
