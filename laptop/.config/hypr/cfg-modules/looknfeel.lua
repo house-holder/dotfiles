@@ -50,7 +50,7 @@ hl.config({
 		},
 	},
 
-	animations = { enabled = true },
+	animations = { enabled = false },
 	master = { new_status = "master" },
 	dwindle = { preserve_split = true },
 	scrolling = { fullscreen_on_one_column = true },
