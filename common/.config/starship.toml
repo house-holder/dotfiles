@@ -34,7 +34,7 @@ truncate_to_repo = true
 
 [git_branch]
 symbol = ""
-format = " \\[[$symbol$branch](fg:#a3be8c)"
+format = " \\[[$symbol$branch](branch bold)"
 
 [git_status]
 format = "( [$all_status](fg:#d8dee9)([$ahead_behind](fg:#88c0d0)))\\]"
