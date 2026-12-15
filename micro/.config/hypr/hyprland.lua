@@ -63,7 +63,7 @@ bind("Super + Alt + M", dsp_exec(hypr_shutdown))
 bind("Super + Return", dsp_exec(ghostty))
 bind("Super + Shift + B", dsp_exec("firefox"))
 bind("Super + Shift + D", dsp_exec("discord"))
-bind("Super + Escape", dsp_exec("~/.local/bin/powermenu"))
+bind("Super + Escape", dsp_exec("omarchy menu system"))
 
 bind("Super + P", window.pseudo())
 bind("Super + E", dsp_exec("dolphin"))
