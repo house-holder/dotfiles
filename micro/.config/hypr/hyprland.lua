@@ -20,7 +20,7 @@ local ghostty = "ghostty --font-size=13"
 -- MONITORS
 --------------------------------------------------------------------------------
 hl.monitor({
-	output = "eDP-1",
+	output = "DP-3",
 	mode = "preferred",
 	position = "auto",
 	scale = "1.0",
@@ -30,7 +30,6 @@ hl.monitor({
 -- AUTOSTART
 --------------------------------------------------------------------------------
 hl.on("hyprland.start", function()
-	exec("hyprlock || hyprctl dispatch 'hl.dsp.exit()'")
 	exec("sh -c 'while true; do waybar; sleep 1; done'")
 	exec("hyprpaper")
 end)
