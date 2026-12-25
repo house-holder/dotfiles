@@ -7,7 +7,7 @@ hasCmd() {
 }
 
 cd() {
-	builtin cd "$@"
+	builtin cd "$@" || exit
 	if git rev-parse --git-dir &>/dev/null; then
 		git fetch
 	fi
