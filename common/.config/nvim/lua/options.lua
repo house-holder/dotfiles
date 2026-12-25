@@ -5,11 +5,11 @@ vim.schedule(function()
   vim.opt.clipboard = 'unnamedplus' -- :help 'clipboard'
 end)
 
-vim.opt.expandtab = false
+vim.opt.expandtab = true
 vim.opt.smarttab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
-vim.opt.softtabstop = 4
+vim.opt.softtabstop = -1
 vim.opt.breakindent = true -- line wrap to same indent level
 
 vim.opt.colorcolumn = '80'

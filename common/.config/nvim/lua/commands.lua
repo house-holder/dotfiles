@@ -6,7 +6,7 @@ local a = require 'aliases'
 local e_cfg = 'e ~/.config/nvim/'
 local e_lua = e_cfg .. 'lua/'
 
-local restore = a.auGrp('RestoreCursorShapeOnExit', {
+local restore = a.auGroup('RestoreCursorShapeOnExit', {
   clear = true,
 })
 
@@ -20,7 +20,7 @@ a.autoCmd('ColorScheme', {
   callback = function()
     local tgt = 'transparency.lua'
 
-    if a.findfile(tgt, vim.fn.stdpath 'config' .. '/lua') then
+    if a.findFile(tgt, vim.fn.stdpath 'config' .. '/lua') then
       package.loaded['transparency'] = nil
       require 'transparency'
     end

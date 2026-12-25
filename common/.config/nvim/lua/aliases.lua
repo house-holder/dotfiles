@@ -2,7 +2,7 @@
 return {
   userCmd = vim.api.nvim_create_user_command,
   autoCmd = vim.api.nvim_create_autocmd,
-  auGrp = vim.api.nvim_create_augroup,
-  findfile = vim.fn.findfile,
+  auGroup = vim.api.nvim_create_augroup,
+  findFile = vim.fn.findfile,
   keymap = vim.keymap.set,
 }
