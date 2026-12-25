@@ -19,6 +19,7 @@ local ts_blocklist = {
   ['oil'] = true,
   ['man'] = true,
   ['text'] = true,
+  ['mason'] = true,
   ['fidget'] = true,
   ['ghostty'] = true,
   ['neo-tree'] = true,
