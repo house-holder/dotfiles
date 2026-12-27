@@ -10,6 +10,7 @@ vim.opt.smarttab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = -1
+vim.opt.wrap = false
 vim.opt.breakindent = true -- line wrap to same indent level
 
 vim.opt.colorcolumn = '80'
