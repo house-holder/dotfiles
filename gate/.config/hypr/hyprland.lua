@@ -155,6 +155,8 @@ bindS("Shift + Ctrl + j", win_resize(D, inc_sml))
 bindS("Shift + Ctrl + k", win_resize(U, inc_sml))
 bindS("Shift + Ctrl + l", win_resize(R, inc_sml))
 
+bindS("Ctrl + j", hl.dsp.layout("togglesplit"))
+
 bindS("mouse:272", win.drag(), { mouse = true })
 bindS("mouse:273", win.resize(), { mouse = true })
 bindS("mouse_down", hl.dsp.focus({ workspace = "e+1" }))
