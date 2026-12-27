@@ -44,7 +44,7 @@ alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
 alias l='eza --group-directories-first'
 alias a='eza -a --group-directories-first'
 alias ls='eza --group-directories-first'
-alias ll='eza -lh --group-directories-first'
+alias ll='eza -lh --group-directories-first --git'
 alias la='eza -lha --group-directories-first --icons=auto --git'
 
 exclude='node_modules|.git|.cache|dist|build|target|__pycache__|.venv|venv'
