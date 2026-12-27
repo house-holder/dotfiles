@@ -6,16 +6,20 @@ require("cfg-modules.animations")
 --------------------------------------------------------------------------------
 local bind = hl.bind
 local exec = hl.exec_cmd
-local window = hl.dsp.window
-local workspace = hl.dsp.workspace
 local dsp_exec = hl.dsp.exec_cmd
+local win = hl.dsp.window
+local wkspc = hl.dsp.workspace
 
 local LCK = { locked = true }
-local RPT = { repeating = true }
 local LCK_RPT = { locked = true, repeating = true }
 
-local ghostty = "ghostty --font-size=13" -- laptop screen lol
+local function bindS(keys, ...)
+	return bind("Super + " .. keys, ...)
+end
 
+local ghostty = "ghostty --font-size=13" -- laptop screen lol
+local hypr_shutdown = "command -v hyprshutdown >/dev/null 2>&1 && \z
+                      hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
 --------------------------------------------------------------------------------
 -- MONITORS
 --------------------------------------------------------------------------------
@@ -54,103 +58,111 @@ hl.permission(hyprland_portal, "screencopy", "allow")
 --------------------------------------------------------------------------------
 -- KEYBINDINGS
 --------------------------------------------------------------------------------
-local close_window = bind("Super + Q", window.close())
-local hypr_shutdown = "command -v hyprshutdown >/dev/null 2>&1 && \z
-hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
+bindS("Q", win.close())
+bindS("Alt + M", dsp_exec(hypr_shutdown))
 
-close_window:set_enabled(true)
-bind("Super + Alt + M", dsp_exec(hypr_shutdown))
+bindS("Return", dsp_exec("ghostty"))
+bindS("Shift + B", dsp_exec("firefox"))
+bindS("Shift + D", dsp_exec("discord"))
+bindS("Escape", dsp_exec("~/.local/bin/powermenu"))
 
-bind("Super + Return", dsp_exec(ghostty))
-bind("Super + Shift + B", dsp_exec("firefox"))
-bind("Super + Shift + D", dsp_exec("discord"))
-bind("Super + Escape", dsp_exec("~/.local/bin/powermenu"))
+bindS("P", win.pseudo())
+bindS("E", dsp_exec("dolphin"))
+bindS("Space", dsp_exec("rofi -show drun"))
+bindS("V", win.float({ action = "toggle" }))
+bindS("R", dsp_exec("killall waybar && waybar"))
+bindS("T", dsp_exec("killall hyprpaper && hyprpaper"))
 
-bind("Super + P", window.pseudo())
-bind("Super + E", dsp_exec("dolphin"))
-bind("Super + Space", dsp_exec("rofi -show drun"))
-bind("Super + V", window.float({ action = "toggle" }))
-bind("Super + R", dsp_exec("killall waybar && waybar"))
-bind("Super + T", dsp_exec("killall hyprpaper && hyprpaper"))
-
-bind("Super + Shift + S", dsp_exec("hyprshot -m region --clipboard-only"))
+bindS("Shift + S", dsp_exec("hyprshot -m region --clipboard-only"))
 bind("F12", dsp_exec("grim - | wl-copy"))
 
 -- Move focus
-bind("Super + H", hl.dsp.focus({ direction = "left" }))
-bind("Super + L", hl.dsp.focus({ direction = "right" }))
-bind("Super + K", hl.dsp.focus({ direction = "up" }))
-bind("Super + J", hl.dsp.focus({ direction = "down" }))
+bindS("H", hl.dsp.focus({ direction = "left" }))
+bindS("L", hl.dsp.focus({ direction = "right" }))
+bindS("K", hl.dsp.focus({ direction = "up" }))
+bindS("J", hl.dsp.focus({ direction = "down" }))
 
 -- Audio & video
-local vol_dn = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"
 local vol_up = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 2%+"
-local mute_out = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-local mute_mic = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-
-bind("XF86AudioMute", dsp_exec(mute_out), LCK)
-bind("XF86AudioMicMute", dsp_exec(mute_mic), LCK)
-bind("Super + Left", dsp_exec(vol_up), LCK_RPT)
 bind("XF86AudioRaiseVolume", dsp_exec(vol_up), LCK_RPT)
-bind("Super + Right", dsp_exec(vol_dn), LCK_RPT)
+bindS("Left", dsp_exec(vol_up), LCK_RPT)
+
+local vol_dn = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"
 bind("XF86AudioLowerVolume", dsp_exec(vol_dn), LCK_RPT)
+bindS("Right", dsp_exec(vol_dn), LCK_RPT)
+
+local mute_mic = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+bind("XF86AudioMicMute", dsp_exec(mute_mic), LCK)
+
+local mute_output = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+bind("XF86AudioMute", dsp_exec(mute_output), LCK)
 
 bind("XF86AudioNext", dsp_exec("playerctl next"), LCK)
 bind("XF86AudioPrev", dsp_exec("playerctl previous"), LCK)
 bind("XF86AudioPlay", dsp_exec("playerctl play-pause"), LCK)
 bind("XF86AudioPause", dsp_exec("playerctl play-pause"), LCK)
 
-local brightness_up = "brightnessctl -e4 -n2 set 2%+"
-local brightness_dn = "brightnessctl -e4 -n2 set 2%-"
+local brighter = "brightnessctl -e4 -n2 set 2%+"
+bind("XF86MonBrightnessUp", dsp_exec(brighter), LCK_RPT)
+bindS("Shift + Up", dsp_exec(brighter), LCK_RPT)
 
-bind("Super + Shift + Up", dsp_exec(brightness_up), LCK_RPT)
-bind("XF86MonBrightnessUp", dsp_exec(brightness_up), LCK_RPT)
-bind("Super + Shift + Down", dsp_exec(brightness_dn), LCK_RPT)
-bind("XF86MonBrightnessDown", dsp_exec(brightness_dn), LCK_RPT)
+local dimmer = "brightnessctl -e4 -n2 set 2%-"
+bind("XF86MonBrightnessDown", dsp_exec(dimmer), LCK_RPT)
+bindS("Shift + Down", dsp_exec(dimmer), LCK_RPT)
 
 --------------------------------------------------------------------------------
 -- WINDOWS AND WORKSPACES
 --------------------------------------------------------------------------------
-local function win_resizer(desc)
-	return { description = "Resize window " .. desc, { RPT } }
+local inc_sml = 10
+local inc_lrg = 20
+local U = { x = 0, y = -1, name = "up" }
+local L = { x = -1, y = 0, name = "left" }
+local D = { x = -0, y = 1, name = "down" }
+local R = { x = 1, y = -0, name = "right" }
+
+local function win_resize(cmd, i)
+	return win.resize({ x = cmd.x * i, y = cmd.y * i, relative = true }),
+		{
+			description = "Resize window " .. cmd.name,
+			repeating = true,
+		}
 end
 
-local inc = 10 --px; increment to resize
-local rzD = { x = 0, y = inc, relative = true }
-local rzR = { x = inc, y = 0, relative = true }
-local rzL = { x = -inc, y = 0, relative = true }
-local rzU = { x = 0, y = -inc, relative = true }
+bindS("Shift + h", win_resize(L, inc_lrg))
+bindS("Shift + j", win_resize(D, inc_lrg))
+bindS("Shift + k", win_resize(U, inc_lrg))
+bindS("Shift + l", win_resize(R, inc_lrg))
 
-bind("Super + Shift + k", window.resize(rzU), win_resizer("up"))
-bind("Super + Shift + h", window.resize(rzL), win_resizer("left"))
-bind("Super + Shift + j", window.resize(rzD), win_resizer("down"))
-bind("Super + Shift + l", window.resize(rzR), win_resizer("right"))
+bindS("Shift + Ctrl + h", win_resize(L, inc_sml))
+bindS("Shift + Ctrl + j", win_resize(D, inc_sml))
+bindS("Shift + Ctrl + k", win_resize(U, inc_sml))
+bindS("Shift + Ctrl + l", win_resize(R, inc_sml))
 
-bind("Super + mouse:272", window.drag(), { mouse = true })
-bind("Super + mouse:273", window.resize(), { mouse = true })
-bind("Super + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-bind("Super + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+bindS("mouse:272", win.drag(), { mouse = true })
+bindS("mouse:273", win.resize(), { mouse = true })
+bindS("mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+bindS("mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- workspaces
 for i = 1, 10 do
-	local key = i % 10 -- 10 maps to key 0
-	bind("Super + " .. key, hl.dsp.focus({ workspace = i }))
-	bind("Super + Shift + " .. key, window.move({ workspace = i }))
+	local key = i % 10 -- modulo 10 maps to key 0
+	bindS("" .. key, hl.dsp.focus({ workspace = i }))
+	bindS("Shift + " .. key, win.move({ workspace = i }))
 end
 
 for i = 1, 5 do -- special workspaces
 	local key = i
-	bind("Super + Ctrl + " .. key, workspace.toggle_special(i))
-	bind(
-		"Super + Ctrl + Shift + " .. key,
-		window.move({
+	bindS("Ctrl + " .. key, wkspc.toggle_special(i))
+	bindS(
+		"Ctrl + Shift + " .. key,
+		win.move({
 			workspace = "special:" .. i,
 		})
 	)
 end
 
-bind("Super + Z", workspace.toggle_special("magic"))
-bind("Super + Shift + Z", window.move({ workspace = "special:magic" }))
+bindS("Z", wkspc.toggle_special("magic"))
+bindS("Shift + Z", win.move({ workspace = "special:magic" }))
 
 -- window rules
 hl.window_rule({ -- Ignore maximize requests from all apps
