@@ -20,10 +20,10 @@ local ghostty = "ghostty --font-size=13"
 -- MONITORS
 --------------------------------------------------------------------------------
 hl.monitor({
-	output = "DP-3",
+	output = "",
 	mode = "preferred",
 	position = "auto",
-	scale = "1.0",
+	scale = "auto",
 })
 
 --------------------------------------------------------------------------------
